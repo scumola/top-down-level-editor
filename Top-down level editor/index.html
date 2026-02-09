@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Map Editor - Forge Your Adventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Crimson Text', serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background:
+                linear-gradient(rgba(20, 10, 5, 0.85), rgba(40, 20, 10, 0.9)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /></filter><rect width="300" height="300" filter="url(%23noise)" opacity="0.05"/></svg>');
+            background-color: #1a0f0a;
+            color: #2a1810;
+            background-attachment: fixed;
+        }
+        .container {
+            background: linear-gradient(to bottom, #f4e4c1 0%, #e8d5a8 100%);
+            border: 3px solid #8b4513;
+            border-radius: 4px;
+            padding: 40px;
+            box-shadow:
+                0 0 30px rgba(139, 69, 19, 0.5),
+                inset 0 0 100px rgba(101, 67, 33, 0.1);
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(101, 67, 33, 0.03) 2px,
+                    rgba(101, 67, 33, 0.03) 4px
+                );
+            pointer-events: none;
+            border-radius: 4px;
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #8b0000;
+            margin-top: 0;
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 3px double #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+            letter-spacing: 2px;
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #654321;
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            border-left: 4px solid #b8860b;
+            padding-left: 15px;
+        }
+        h3 {
+            font-family: 'Cinzel', serif;
+            color: #8b4513;
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        .launch-btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #b8860b 0%, #8b6914 100%);
+            color: #fff;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 20px;
+            margin: 10px 10px 10px 0;
+            border: 2px solid #654321;
+            box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .launch-btn:hover {
+            background: linear-gradient(to bottom, #daa520 0%, #b8860b 100%);
+            transform: translateY(-2px);
+            box-shadow:
+                0 6px 12px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        .quickstart-btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #8b0000 0%, #660000 100%);
+            color: #f4e4c1;
+            padding: 15px 28px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid #4a0000;
+            margin: 10px 10px 10px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .quickstart-btn:hover {
+            background: linear-gradient(to bottom, #a00000 0%, #8b0000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        ul {
+            line-height: 1.9;
+            padding-left: 25px;
+            font-size: 17px;
+        }
+        li {
+            margin-bottom: 15px;
+        }
+        strong {
+            color: #8b0000;
+            font-weight: 600;
+        }
+        code {
+            background: rgba(101, 67, 33, 0.1);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #654321;
+            border: 1px solid rgba(101, 67, 33, 0.2);
+        }
+        pre {
+            background: rgba(101, 67, 33, 0.08);
+            border-left: 4px solid #8b4513;
+            padding: 18px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 14px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .highlight {
+            background: #ffd700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        .version-link {
+            font-family: 'Cinzel', serif;
+            color: #8b4513;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 20px;
+            font-size: 16px;
+            padding: 8px 15px;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .version-link:hover {
+            border-color: #8b4513;
+            background: rgba(139, 69, 19, 0.1);
+        }
+        .contact {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 3px double #8b4513;
+            color: #654321;
+            font-size: 16px;
+            font-style: italic;
+        }
+        .contact a {
+            color: #8b0000;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 D&D Map Editor</h1>
+
+        <div style="margin-bottom: 30px;">
+            <a href="http://www.badcheese.com/unity/editor" class="launch-btn" target="_blank">🚀 Launch the Editor</a>
+            <a href="quickstart.html" class="quickstart-btn" target="_blank">📖 QuickStart Guide</a>
+        </div>
+
+        <h2>📚 Image Libraries</h2>
+        <p style="font-size: 17px; margin-bottom: 20px;">
+            Load these asset libraries into your editor with the <strong>L</strong> key. Copy and paste these URLs, or create your own JSON library to share with fellow adventurers!
+        </p>
+
+        <div style="background: rgba(139, 69, 19, 0.08); padding: 20px; border-radius: 4px; border-left: 4px solid #b8860b; margin-bottom: 15px;">
+            <strong style="font-size: 18px; display: block; margin-bottom: 8px;">🎭 Default Fantasy Library</strong>
+            <code style="display: block; word-break: break-all; font-size: 13px; margin-top: 8px;">http://www.badcheese.com/unity/test-library.json</code>
+            <p style="margin: 8px 0 0 0; color: #654321; font-size: 15px;">Isometric fantasy assets - buildings, characters, and terrain with automatic depth sorting</p>
+        </div>
+
+        <div style="background: rgba(139, 69, 19, 0.08); padding: 20px; border-radius: 4px; border-left: 4px solid #8b4513; margin-bottom: 20px;">
+            <strong style="font-size: 18px; display: block; margin-bottom: 8px;">🗺️ Classic Top-Down Library</strong>
+            <code style="display: block; word-break: break-all; font-size: 13px; margin-top: 8px;">http://www.badcheese.com/unity/test-topdown.json</code>
+            <p style="margin: 8px 0 0 0; color: #654321; font-size: 15px;">Traditional overhead view assets for classic dungeon crawling</p>
+        </div>
+
+        <p style="font-size: 16px; font-style: italic; color: #654321; border-left: 3px solid #daa520; padding-left: 15px; margin-bottom: 30px;">
+            💡 <strong>Create Your Own:</strong> Host a JSON manifest file with your PNG assets and share the URL. See the QuickStart Guide for library format details.
+        </p>
+
+        <h2>Changelog</h2>
+
+        <h3>Version 2.2 - Latest</h3>
+        <ul>
+            <li>
+                <strong>Tablet & Touch Support</strong><br>
+                Status bar keyboard hints are now clickable buttons, making the editor fully functional on tablets and touch devices without physical keyboards.
+            </li>
+
+            <li>
+                <strong>Improved Workflows</strong><br>
+                Library load dialog auto-closes on success. Removed redundant "last chance" ID warning (IDs now accessible via Ctrl+I or Project Manager). Clone function creates exact duplicates without random variation.
+            </li>
+
+            <li>
+                <strong>UI Polish</strong><br>
+                Fixed splash screen click responsiveness. Context-aware button bar shows only relevant actions based on current mode (placement, editing, or browsing).
+            </li>
+        </ul>
+
+        <h3>Version 2.1</h3>
+        <ul>
+            <li>
+                <strong>Isometric/Angled Image Support</strong><br>
+                Libraries can now enable Z-position based depth sorting for isometric and angled artwork. Images automatically render in proper depth order - objects closer to the viewer (lower Z) appear in front of objects further back (higher Z), even when on the same layer. Perfect for 45° perspective assets showing fronts and sides of buildings, characters, and terrain.
+                <pre><code>{
+  "title": "My Isometric Library",
+  <span class="highlight">"usePositionSorting": true</span>,
+  "images": [...]
+}</code></pre>
+            </li>
+
+            <li>
+                <strong>Fixed Image Selection</strong><br>
+                Click detection now works accurately across the entire image surface, not just the center. Pixel-perfect transparency detection correctly handles images of all sizes.
+            </li>
+
+            <li>
+                <strong>Splash Screen</strong><br>
+                Splash screen now appears instantly (no fade-in delay) and displays for 15 seconds before auto-dismissing, giving users time to read the welcome message.
+            </li>
+
+            <li>
+                <strong>Performance & Polish</strong><br>
+                Frustum culling optimized with zoom-aware margins for better performance with large maps. Preview images during drag-and-drop now always appear on top. Render queue calculations fixed for proper transparent rendering.
+            </li>
+        </ul>
+
+        <h2>Old Versions</h2>
+        <div style="margin: 15px 0;">
+            <a href="http://www.badcheese.com/unity/editor.v2" class="version-link" target="_blank">v2.0</a>
+            <a href="http://www.badcheese.com/unity/editor.v1" class="version-link" target="_blank">v1.0</a>
+        </div>
+
+        <div class="contact">
+            📧 Feedback: <a href="mailto:steve@badcheese.com">steve@badcheese.com</a>
+        </div>
+    </div>
+</body>
+</html>

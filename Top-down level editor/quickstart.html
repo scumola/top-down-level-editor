@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Map Editor - QuickStart Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Crimson Text', serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background:
+                linear-gradient(rgba(20, 10, 5, 0.85), rgba(40, 20, 10, 0.9)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /></filter><rect width="300" height="300" filter="url(%23noise)" opacity="0.05"/></svg>');
+            background-color: #1a0f0a;
+            color: #2a1810;
+            background-attachment: fixed;
+        }
+        .container {
+            background: linear-gradient(to bottom, #f4e4c1 0%, #e8d5a8 100%);
+            border: 3px solid #8b4513;
+            border-radius: 4px;
+            padding: 40px;
+            box-shadow:
+                0 0 30px rgba(139, 69, 19, 0.5),
+                inset 0 0 100px rgba(101, 67, 33, 0.1);
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(101, 67, 33, 0.03) 2px,
+                    rgba(101, 67, 33, 0.03) 4px
+                );
+            pointer-events: none;
+            border-radius: 4px;
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #8b0000;
+            margin-top: 0;
+            font-size: 38px;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 3px double #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #654321;
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid #b8860b;
+            padding-left: 15px;
+        }
+        h3 {
+            font-family: 'Cinzel', serif;
+            color: #8b4513;
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 12px;
+        }
+        h4 {
+            font-family: 'Cinzel', serif;
+            color: #8b4513;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            line-height: 1.9;
+            padding-left: 25px;
+            font-size: 17px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        strong {
+            color: #8b0000;
+            font-weight: 600;
+        }
+        code {
+            background: rgba(101, 67, 33, 0.1);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #654321;
+            border: 1px solid rgba(101, 67, 33, 0.2);
+        }
+        pre {
+            background: rgba(20, 15, 10, 0.9);
+            border-left: 4px solid #b8860b;
+            padding: 18px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 14px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+        }
+        /* JSON Syntax Highlighting */
+        .json-key { color: #4ec9b0; font-weight: 600; }
+        .json-string { color: #ce9178; }
+        .json-number { color: #b5cea8; }
+        .json-boolean { color: #569cd6; }
+        .json-null { color: #569cd6; }
+        .json-punctuation { color: #dcdcaa; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid #8b4513;
+        }
+        th {
+            background: rgba(139, 69, 19, 0.2);
+            color: #8b0000;
+            padding: 12px;
+            text-align: left;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            border-bottom: 2px solid #8b4513;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.2);
+        }
+        .warning {
+            background: rgba(139, 0, 0, 0.1);
+            border-left: 4px solid #8b0000;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .tip {
+            background: rgba(184, 134, 11, 0.1);
+            border-left: 4px solid #b8860b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .feature-box {
+            background: rgba(139, 69, 19, 0.08);
+            padding: 20px;
+            border-radius: 4px;
+            border-left: 4px solid #8b4513;
+            margin: 15px 0;
+        }
+        .back-link {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(to bottom, #8b0000 0%, #660000 100%);
+            color: #f4e4c1;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 2px solid #4a0000;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .back-link:hover {
+            background: linear-gradient(to bottom, #a00000 0%, #8b0000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        hr {
+            border: none;
+            border-top: 2px solid rgba(139, 69, 19, 0.3);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 D&D Map Editor - QuickStart Guide</h1>
+
+        <p style="text-align: center; font-size: 18px; font-style: italic; color: #654321;">
+            Version 2.2 - A top-down map editor for D&D games, designed for HDTVs built into tabletops.
+        </p>
+
+        <a href="index.html" class="back-link">← Back to Main Page</a>
+
+        <hr>
+
+        <h2>⚡ Quick Start (5 Minutes)</h2>
+
+        <h3>First Time Setup</h3>
+        <ol>
+            <li><strong>Start the Editor</strong>
+                <ul>
+                    <li>Launch the application</li>
+                    <li>The <strong>Project Manager</strong> dialog appears on startup</li>
+                    <li>Choose to create a new map or load an existing one</li>
+                </ul>
+            </li>
+            <li><strong>Create Your First Map</strong>
+                <ul>
+                    <li>Click <strong>"Create New Map"</strong> in the Project Manager</li>
+                    <li>The editor opens in <strong>Editor Mode</strong> with a blank canvas</li>
+                    <li>You're ready to start building!</li>
+                </ul>
+            </li>
+            <li><strong>Load an Image Library</strong>
+                <ul>
+                    <li>Press <strong>L</strong> to open the library load dialog</li>
+                    <li>Enter a library URL (see the main page for default library URLs)</li>
+                    <li>Click <strong>"Load Library"</strong></li>
+                    <li>Images appear in the browser (press <strong>B</strong> if the browser isn't visible)</li>
+                </ul>
+            </li>
+            <li><strong>Place Images on Your Map</strong>
+                <ul>
+                    <li>Press <strong>B</strong> to open the image browser (bottom panel)</li>
+                    <li>Click on a library folder to expand it (images load on-demand)</li>
+                    <li>Click any thumbnail to select it</li>
+                    <li>Move your mouse over the map and <strong>left-click</strong> to place the image</li>
+                    <li><strong>Right-click</strong> or <strong>Esc</strong> to cancel placement</li>
+                </ul>
+            </li>
+            <li><strong>Navigate the Map</strong>
+                <ul>
+                    <li><strong>WASD</strong> keys to pan around</li>
+                    <li><strong>Mouse wheel</strong> to zoom in/out</li>
+                    <li><strong>Middle mouse button + drag</strong> to pan</li>
+                </ul>
+            </li>
+            <li><strong>Save Your Map to the Cloud</strong>
+                <ul>
+                    <li>Press <strong>Ctrl+Shift+S</strong> (or <strong>Ctrl+Alt+S</strong>)</li>
+                    <li>Enter a map title (first save only)</li>
+                    <li>Your map saves automatically</li>
+                </ul>
+                <div class="warning">
+                    <strong>⚠ IMPORTANT:</strong> Your map IDs are automatically stored in the Project Manager. You can access them anytime with <strong>Ctrl+I</strong> or through the Project Manager. Keep a backup using the Export feature!
+                </div>
+            </li>
+            <li><strong>Access Your Map Later</strong>
+                <ul>
+                    <li>Open the <strong>Project Manager</strong> (appears on startup, or press <strong>P</strong>)</li>
+                    <li>Your saved maps appear in the list with titles</li>
+                    <li>Click <strong>"Load (Edit)"</strong> to edit, or <strong>"Load (View)"</strong> for read-only</li>
+                    <li>Or add maps by ID using <strong>"Add Map by ID"</strong></li>
+                </ul>
+            </li>
+        </ol>
+
+        <hr>
+
+        <h2>🎮 Key Bindings Reference</h2>
+
+        <h3>Camera Controls</h3>
+        <table>
+            <tr>
+                <th>Key/Action</th>
+                <th>Function</th>
+            </tr>
+            <tr>
+                <td><strong>W/A/S/D</strong></td>
+                <td>Pan camera (up/left/down/right)</td>
+            </tr>
+            <tr>
+                <td><strong>Mouse Wheel</strong></td>
+                <td>Zoom in/out</td>
+            </tr>
+            <tr>
+                <td><strong>Middle Mouse + Drag</strong></td>
+                <td>Pan camera</td>
+            </tr>
+            <tr>
+                <td><strong>Touch Drag</strong> (mobile)</td>
+                <td>Pan camera</td>
+            </tr>
+            <tr>
+                <td><strong>Pinch</strong> (mobile)</td>
+                <td>Zoom</td>
+            </tr>
+        </table>
+
+        <h3>Editor vs Player Mode</h3>
+        <p>The editor has two modes that are <strong>automatically determined</strong> by which ID you use to load a map:</p>
+
+        <div class="feature-box">
+            <strong style="font-size: 18px;">Editor Mode</strong>: Full editing capabilities
+            <ul style="margin-top: 10px;">
+                <li>Activated when you load with <strong>Editor ID</strong> or create a new map</li>
+                <li>Can place, move, scale, rotate, delete images and text labels</li>
+                <li>Can save changes to the server</li>
+                <li>Image browser (B key) and all editing controls available</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <strong style="font-size: 18px;">Player Mode</strong>: Read-only viewing (locked)
+            <ul style="margin-top: 10px;">
+                <li>Activated when you load with <strong>Player ID</strong> (the shareable ID)</li>
+                <li>Cannot edit anything - viewing only</li>
+                <li>Camera controls work (WASD, zoom), grid toggle works (G key)</li>
+                <li>Perfect for displaying maps to players during gameplay</li>
+                <li>No way to switch to Editor mode - must reload with Editor ID</li>
+            </ul>
+        </div>
+
+        <p><strong>Note:</strong> There is no mode indicator or manual toggle - mode is silently determined by which ID you use!</p>
+
+        <h3>Project Manager</h3>
+        <table>
+            <tr>
+                <th>Key</th>
+                <th>Function</th>
+            </tr>
+            <tr>
+                <td><strong>P</strong></td>
+                <td>Open Project Manager</td>
+            </tr>
+            <tr>
+                <td><strong>Ctrl+N</strong></td>
+                <td>Create new map on server</td>
+            </tr>
+            <tr>
+                <td><strong>Ctrl+Shift+S</strong></td>
+                <td>Save current map to server</td>
+            </tr>
+            <tr>
+                <td><strong>Ctrl+Shift+L</strong></td>
+                <td>Load map from server (shows version list)</td>
+            </tr>
+            <tr>
+                <td><strong>Ctrl+I</strong></td>
+                <td>Display map IDs (Editor ID & Player ID)</td>
+            </tr>
+        </table>
+
+        <div class="tip">
+            <strong>💡 Project Manager Features:</strong>
+            <ul style="margin-top: 10px; margin-bottom: 0;">
+                <li><strong>Add Map by ID</strong>: Enter an Editor ID to add a map to your local project list</li>
+                <li><strong>Load (Edit)</strong>: Load map in Editor Mode (full editing)</li>
+                <li><strong>Load (View)</strong>: Load map in Player Mode (read-only)</li>
+                <li><strong>Update Title</strong>: Rename a map and re-save to server</li>
+                <li><strong>Copy IDs</strong>: Copy Editor/Player IDs to clipboard</li>
+                <li><strong>Delete</strong>: Soft-delete a map from the server (requires confirmation)</li>
+                <li><strong>Import/Export</strong>: Backup your project data (map IDs and library URLs)</li>
+            </ul>
+        </div>
+
+        <h3>Image Manipulation (Editor Mode)</h3>
+        <table>
+            <tr>
+                <th>Key</th>
+                <th>Function</th>
+            </tr>
+            <tr>
+                <td><strong>B</strong></td>
+                <td>Toggle image browser panel on/off</td>
+            </tr>
+            <tr>
+                <td><strong>L</strong></td>
+                <td>Load custom image library from URL</td>
+            </tr>
+            <tr>
+                <td><strong>Left Click</strong></td>
+                <td>Select an image (pixel-perfect - ignores transparent pixels)</td>
+            </tr>
+            <tr>
+                <td><strong>Left Click + Drag</strong></td>
+                <td>Move selected image</td>
+            </tr>
+            <tr>
+                <td><strong>+ or =</strong></td>
+                <td>Increase image scale</td>
+            </tr>
+            <tr>
+                <td><strong>- or _</strong></td>
+                <td>Decrease image scale</td>
+            </tr>
+            <tr>
+                <td><strong>Q</strong></td>
+                <td>Rotate image counter-clockwise</td>
+            </tr>
+            <tr>
+                <td><strong>E</strong></td>
+                <td>Rotate image clockwise</td>
+            </tr>
+            <tr>
+                <td><strong>Page Up</strong></td>
+                <td>Move image layer up (in front)</td>
+            </tr>
+            <tr>
+                <td><strong>Page Down</strong></td>
+                <td>Move image layer down (behind)</td>
+            </tr>
+            <tr>
+                <td><strong>C</strong></td>
+                <td>Clone/duplicate selected image</td>
+            </tr>
+            <tr>
+                <td><strong>Delete / Backspace</strong></td>
+                <td>Delete selected image</td>
+            </tr>
+            <tr>
+                <td><strong>Esc</strong></td>
+                <td>Deselect current image</td>
+            </tr>
+        </table>
+
+        <h3>Grid Overlay (Both Modes)</h3>
+        <table>
+            <tr>
+                <th>Key</th>
+                <th>Function</th>
+            </tr>
+            <tr>
+                <td><strong>G</strong></td>
+                <td>Toggle grid visibility on/off</td>
+            </tr>
+            <tr>
+                <td><strong>H</strong></td>
+                <td>Switch between square and hexagon grid</td>
+            </tr>
+            <tr>
+                <td><strong>[ (Left Bracket)</strong></td>
+                <td>Move grid layer down (behind objects)</td>
+            </tr>
+            <tr>
+                <td><strong>] (Right Bracket)</strong></td>
+                <td>Move grid layer up (in front of objects)</td>
+            </tr>
+        </table>
+
+        <h3>Text Labels (Editor Mode)</h3>
+        <table>
+            <tr>
+                <th>Key</th>
+                <th>Function</th>
+            </tr>
+            <tr>
+                <td><strong>T</strong></td>
+                <td>Place text label at mouse position</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2>📄 File Formats</h2>
+
+        <h3>Image Library Format (JSON)</h3>
+        <p>Custom image libraries use this structure:</p>
+
+        <pre><span class="json-punctuation">{</span>
+  <span class="json-key">"title"</span><span class="json-punctuation">:</span> <span class="json-string">"Fantasy Forest Assets"</span><span class="json-punctuation">,</span>
+  <span class="json-key">"author"</span><span class="json-punctuation">:</span> <span class="json-string">"Artist Name"</span><span class="json-punctuation">,</span>
+  <span class="json-key">"description"</span><span class="json-punctuation">:</span> <span class="json-string">"Trees, rocks, and forest creatures"</span><span class="json-punctuation">,</span>
+  <span class="json-key">"usePositionSorting"</span><span class="json-punctuation">:</span> <span class="json-boolean">false</span><span class="json-punctuation">,</span>
+  <span class="json-key">"images"</span><span class="json-punctuation">:</span> <span class="json-punctuation">[</span>
+    <span class="json-punctuation">{</span>
+      <span class="json-key">"name"</span><span class="json-punctuation">:</span> <span class="json-string">"Oak Tree"</span><span class="json-punctuation">,</span>
+      <span class="json-key">"url"</span><span class="json-punctuation">:</span> <span class="json-string">"http://example.com/oak-tree.png"</span><span class="json-punctuation">,</span>
+      <span class="json-key">"category"</span><span class="json-punctuation">:</span> <span class="json-string">"Trees"</span><span class="json-punctuation">,</span>
+      <span class="json-key">"defaultLayer"</span><span class="json-punctuation">:</span> <span class="json-number">5</span><span class="json-punctuation">,</span>
+      <span class="json-key">"defaultScale"</span><span class="json-punctuation">:</span> <span class="json-number">1.0</span>
+    <span class="json-punctuation">}</span><span class="json-punctuation">,</span>
+    <span class="json-punctuation">{</span>
+      <span class="json-key">"name"</span><span class="json-punctuation">:</span> <span class="json-string">"Boulder"</span><span class="json-punctuation">,</span>
+      <span class="json-key">"url"</span><span class="json-punctuation">:</span> <span class="json-string">"http://example.com/boulder.png"</span><span class="json-punctuation">,</span>
+      <span class="json-key">"category"</span><span class="json-punctuation">:</span> <span class="json-string">"Rocks"</span><span class="json-punctuation">,</span>
+      <span class="json-key">"defaultLayer"</span><span class="json-punctuation">:</span> <span class="json-number">3</span><span class="json-punctuation">,</span>
+      <span class="json-key">"defaultScale"</span><span class="json-punctuation">:</span> <span class="json-number">0.8</span>
+    <span class="json-punctuation">}</span>
+  <span class="json-punctuation">]</span>
+<span class="json-punctuation">}</span></pre>
+
+        <h4>Key Fields:</h4>
+        <ul>
+            <li><code>title</code>: Library name (shown in browser folder)</li>
+            <li><code>author</code>: Creator name (optional)</li>
+            <li><code>description</code>: Library description (optional)</li>
+            <li><code>usePositionSorting</code>: Enable Z-position based depth sorting for isometric/angled artwork (default: false)
+                <ul>
+                    <li><strong>false</strong>: Traditional layering - layer numbers determine render order</li>
+                    <li><strong>true</strong>: Isometric mode - objects closer to viewer (lower Z) render in front, even on same layer</li>
+                    <li>Perfect for 45° perspective assets showing building fronts, character sides, etc.</li>
+                    <li>Allows natural depth perception without manually managing hundreds of layers</li>
+                </ul>
+            </li>
+            <li><code>images[]</code>: Array of available images
+                <ul>
+                    <li><code>name</code>: Display name in browser</li>
+                    <li><code>url</code>: Direct link to PNG image (must support CORS)</li>
+                    <li><code>category</code>: Folder name for organizing images (optional - images without category go in root folder)</li>
+                    <li><code>defaultLayer</code>: Initial layer when placed (higher = in front)</li>
+                    <li><code>defaultScale</code>: Initial size multiplier (1.0 = full size)</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="tip">
+            <strong>💡 When to Use Position Sorting:</strong>
+            <ul style="margin-top: 10px; margin-bottom: 0;">
+                <li>✅ Use for isometric/angled artwork (buildings, characters with visible sides/fronts)</li>
+                <li>✅ Use when objects should naturally overlap based on map position</li>
+                <li>❌ Don't use for pure top-down assets (trees, floor tiles viewed from directly above)</li>
+                <li>❌ Don't use when you need precise manual layer control</li>
+            </ul>
+        </div>
+
+        <h4>Image Requirements:</h4>
+        <ul>
+            <li>Format: PNG with transparency</li>
+            <li>Hosting: Must allow CORS (cross-origin requests)</li>
+            <li>Recommended services: Imgur, GitHub, Google Drive (with public link)</li>
+        </ul>
+
+        <hr>
+
+        <h2>🎯 Understanding the Two IDs</h2>
+
+        <p>Every map has <strong>two unique IDs</strong>:</p>
+
+        <div class="feature-box">
+            <h4 style="margin-top: 0; color: #8b0000;">Editor ID (DM Only - Keep Secret!)</h4>
+            <ul>
+                <li><strong>Purpose:</strong> Full control - edit, save new versions, delete</li>
+                <li><strong>Who needs it:</strong> Only you (the Dungeon Master)</li>
+                <li><strong>Security:</strong> Never share this! If lost, you cannot edit your map again</li>
+                <li><strong>Where to save it:</strong> Text file, password manager, Project Manager (automatic)</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h4 style="margin-top: 0; color: #654321;">Player ID (Share with Players)</h4>
+            <ul>
+                <li><strong>Purpose:</strong> View-only access to the latest version</li>
+                <li><strong>Who needs it:</strong> Your players</li>
+                <li><strong>Security:</strong> Safe to share - players cannot edit or save changes</li>
+                <li><strong>How to share:</strong> Discord, email, shared document</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>Important:</strong> Both IDs are <strong>permanent</strong> and <strong>cannot be changed</strong>. If you lose your Editor ID, you lose edit access to your map forever. The Project Manager stores them locally, but always keep a backup using the Export feature!
+        </div>
+
+        <hr>
+
+        <h2>💡 Tips and Tricks</h2>
+
+        <h3>Workflow Tips</h3>
+        <ol>
+            <li><strong>Save Often:</strong> Press Ctrl+Shift+S regularly. Each save creates a new version, so you can go back if needed.</li>
+            <li><strong>Use Layers Strategically:</strong>
+                <ul>
+                    <li>Background (floor tiles): Layer 0-5</li>
+                    <li>Props (furniture, trees): Layer 5-10</li>
+                    <li>Characters/monsters: Layer 10-20</li>
+                    <li>Grid overlay: Layer 0 (or use [ and ] to adjust)</li>
+                </ul>
+            </li>
+            <li><strong>Clone for Efficiency:</strong> Need multiple trees? Place one, scale/rotate it, then press <strong>C</strong> to clone it. The v2.2 update creates exact duplicates!</li>
+            <li><strong>Grid Visibility:</strong> Use <strong>G</strong> to toggle grid on/off while building. Use <strong>H</strong> to switch between square and hexagon grids.</li>
+            <li><strong>Test Player View:</strong> Load your map using the <strong>Player ID</strong> (via Project Manager → Load (View)) to see exactly what your players will see.</li>
+            <li><strong>Direct Manipulation:</strong> Just click and drag any image - no need to select it first!</li>
+            <li><strong>Lazy Loading:</strong> Libraries only download images when you expand the folder. This saves bandwidth.</li>
+        </ol>
+
+        <h3>Library Management</h3>
+        <ol>
+            <li><strong>Default Library:</strong> Set a default library URL in Project Manager - it auto-loads on startup.</li>
+            <li><strong>Custom Libraries:</strong> Create JSON file following the format above, host on a public URL (must support CORS), press <strong>L</strong> and enter the URL.</li>
+            <li><strong>Force Reload:</strong> If you update a library JSON, press <strong>L</strong> and re-enter the URL to clear cache and reload.</li>
+            <li><strong>Remove Libraries:</strong> Click the red <strong>X</strong> button on top-right of library folder.</li>
+        </ol>
+
+        <h3>Sharing with Players</h3>
+        <ol>
+            <li><strong>Get Player ID:</strong> Press <strong>Ctrl+I</strong> or use Project Manager → "Copy IDs"</li>
+            <li><strong>Share the Player ID</strong> (the second one) via Discord, email, etc.</li>
+            <li><strong>Players load the map:</strong> They use "Add Map by ID" with the Player ID</li>
+            <li><strong>Update Maps:</strong> When you save a new version, players reload to see changes</li>
+        </ol>
+
+        <hr>
+
+        <h2>🆕 What's New in v2.2</h2>
+
+        <h3>Major Features</h3>
+        <ul>
+            <li>🎨 <strong>Tablet & Touch Support:</strong> Status bar buttons are now clickable for full functionality on tablets and touch devices</li>
+            <li>🎨 <strong>Context-Aware UI:</strong> Button bar shows only relevant actions based on current mode (placement/editing/browsing)</li>
+        </ul>
+
+        <h3>Quality of Life Improvements</h3>
+        <ul>
+            <li>🎯 <strong>Auto-Close Dialogs:</strong> Library load dialog closes automatically on success</li>
+            <li>🎯 <strong>Streamlined Workflows:</strong> Removed redundant "last chance" ID warning (IDs accessible via Ctrl+I or Project Manager)</li>
+            <li>🎯 <strong>Exact Cloning:</strong> Clone function creates exact duplicates without random variation</li>
+            <li>🎯 <strong>Improved Click Responsiveness:</strong> Splash screen and UI buttons respond immediately to input</li>
+        </ul>
+
+        <hr>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 3px double #8b4513;">
+            <p style="font-style: italic; color: #654321;">
+                <strong>Questions or Issues?</strong> Contact your DM or check the additional documentation files.
+            </p>
+            <p style="font-size: 15px; color: #8b4513;">
+                Version 2.2 - Last Updated: 2025-01-20
+            </p>
+            <a href="index.html" class="back-link">← Back to Main Page</a>
+        </div>
+    </div>
+</body>
+</html>

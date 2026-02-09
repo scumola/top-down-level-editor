@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Map Editor v2.1 - Release Notes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #764ba2;
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #667eea;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        ul {
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        strong {
+            color: #764ba2;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #d63384;
+        }
+        pre {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 D&D Map Editor v2.1 - What's New</h1>
+
+        <ul>
+            <li>
+                <strong>Isometric/Angled Image Support</strong><br>
+                Libraries can now enable Z-position based depth sorting for isometric and angled artwork. Images automatically render in proper depth order - objects closer to the viewer (lower Z) appear in front of objects further back (higher Z), even when on the same layer. Perfect for 45° perspective assets showing fronts and sides of buildings, characters, and terrain.
+                <pre><code>{
+  "title": "My Isometric Library",
+  <span class="highlight">"usePositionSorting": true</span>,
+  "images": [...]
+}</code></pre>
+            </li>
+
+            <li>
+                <strong>Fixed Image Selection</strong><br>
+                Click detection now works accurately across the entire image surface, not just the center. Pixel-perfect transparency detection correctly handles images of all sizes.
+            </li>
+
+            <li>
+                <strong>Splash Screen</strong><br>
+                Splash screen now appears instantly (no fade-in delay) and displays for 15 seconds before auto-dismissing, giving users time to read the welcome message.
+            </li>
+
+            <li>
+                <strong>Performance & Polish</strong><br>
+                Frustum culling optimized with zoom-aware margins for better performance with large maps. Preview images during drag-and-drop now always appear on top. Render queue calculations fixed for proper transparent rendering.
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

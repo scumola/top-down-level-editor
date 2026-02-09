@@ -1,0 +1,217 @@
+{
+  "main": {
+    "id": "c04df83fe3f6035f",
+    "type": "split",
+    "children": [
+      {
+        "id": "bbfe60c5c85afdb6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "37020fb959b2a3d2",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "6373bbb4556ce947",
+    "type": "split",
+    "children": [
+      {
+        "id": "a9dbfa40c1fc4736",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff8ee0033218e5ee",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "cbf9c9e3e8d7985a",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "8c196dd71e263c27",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 222.5
+  },
+  "right": {
+    "id": "db2f713d7e39294b",
+    "type": "split",
+    "children": [
+      {
+        "id": "8ae949caea03ae34",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c8eabd3c7906e2b4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "USER_INFO.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for USER_INFO"
+            }
+          },
+          {
+            "id": "f94354f746905c81",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "USER_INFO.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from USER_INFO"
+            }
+          },
+          {
+            "id": "ede21f08c239a5ab",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "927fc01079e29c35",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "8d82fffe42433c7f",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "USER_INFO.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of USER_INFO"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "37020fb959b2a3d2",
+  "lastOpenFiles": [
+    "quickstart.html.tmp.3154074.1766894043957",
+    "quickstart.html.tmp.3154074.1766894043725",
+    "index.html.tmp.3154074.1766893694657",
+    "quickstart.html",
+    "quickstart.html.tmp.3154074.1766893687731",
+    "USER_INFO.md.tmp.3154074.1766893491143",
+    "index.html.tmp.3154074.1766893291183",
+    "Library/Search/propertyDatabase.db_3583d54691344ae2b7e0229aa6d0eeab_temp",
+    "Library/LastBuild.buildreport",
+    "Library/Bee/tundra.digestcache.tmp",
+    "Library/Bee/TundraBuildState.state",
+    "Library/PackageCache/com.coplaydev.unity-mcp@00f29563373e/README.md",
+    "Library/PackageCache/com.unity.nuget.newtonsoft-json@74deb55db2a0/Documentation~/index.md",
+    "Library/PackageCache/com.unity.nuget.newtonsoft-json@74deb55db2a0/Third Party Notices.md",
+    "Library/PackageCache/com.unity.nuget.newtonsoft-json@74deb55db2a0/README.md",
+    "Library/PackageCache/com.unity.nuget.newtonsoft-json@74deb55db2a0/LICENSE.md",
+    "Library/PackageCache/com.unity.nuget.newtonsoft-json@74deb55db2a0/CHANGELOG.md",
+    "Library/PackageCache/com.coplaydev.unity-mcp@d21d3a4cc142/README.md",
+    "Assets/images/ComfyUI_00671_.png",
+    "CLIENT_SERVER_INTEGRATION.md",
+    "SCENE_SETUP_V2.md",
+    "editor/TemplateData/icons/unity-logo-light.png",
+    "editor/TemplateData/icons/unity-logo-dark.png",
+    "Screenshot2.png",
+    "Screenshot.png",
+    "V2_IMPLEMENTATION_SUMMARY.md",
+    "CURRENT_STATE.md",
+    "USER_INFO.md",
+    "Temp/Untitled.md",
+    "SETUP_PLAYERGRID.md",
+    "SERVER_DESIGN.md",
+    "server/README.md"
+  ]
+}

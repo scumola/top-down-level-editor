@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Map Editor - User Guide</title>
+    <style>
+        :root {
+            --primary-color: #2c5f2d;
+            --secondary-color: #97c83b;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --code-bg: #f4f4f4;
+            --border-color: #ddd;
+            --warning-color: #ff6b35;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        nav h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        
+        nav a:hover {
+            background: var(--bg-color);
+        }
+        
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        
+        h4 {
+            color: var(--text-color);
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: var(--bg-color);
+        }
+        
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: var(--code-bg);
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .warning strong {
+            color: var(--warning-color);
+        }
+        
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            margin: 20px 0;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--secondary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+        
+        kbd {
+            background: #f7f7f7;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+            display: inline-block;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 0.9em;
+            padding: 3px 6px;
+            margin: 0 2px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎲 D&D Map Editor</h1>
+        <p>User Guide & Quick Start Tutorial</p>
+    </header>
+
+    <div class="container">
+        <nav id="toc">
+            <h3>📖 Table of Contents</h3>
+            <ul>
+                <li><a href="#quick-start">Quick Start (5 Minutes)</a></li>
+                <li><a href="#key-bindings">Key Bindings Reference</a></li>
+                <li><a href="#workflow">Standard Workflow</a></li>
+                <li><a href="#ids">Understanding the Two IDs</a></li>
+                <li><a href="#file-formats">File Formats</a></li>
+                <li><a href="#tips">Tips and Tricks</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#technologies">Technologies Used</a></li>
+            </ul>
+        </nav>
+
+        <!-- Quick Start Section -->
+        <section id="quick-start">
+            <h2>🚀 Quick Start (5 Minutes)</h2>
+            
+            <h3>First Time Setup</h3>
+            <ol class="step-list">
+                <li>
+                    <strong>Start the Editor</strong>
+                    <ul>
+                        <li>Launch the application</li>
+                        <li>You're automatically in <strong>Editor Mode</strong> (full editing capabilities)</li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <strong>Load the Default Image Library</strong>
+                    <ul>
+                        <li>Press <kbd>B</kbd> to open the image browser (bottom panel)</li>
+                        <li>Press <kbd>U</kbd> to load the built-in image library</li>
+                        <li>Wait for images to download (you'll see folders and thumbnails appear)</li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <strong>Create Your First Map</strong>
+                    <ul>
+                        <li>Click any thumbnail to select it</li>
+                        <li>Move your mouse over the map and <strong>left-click</strong> to place the image</li>
+                        <li><strong>Right-click</strong> to deselect an image</li>
+                        <li>Place a few more images to build your scene</li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <strong>Navigate the Map</strong>
+                    <ul>
+                        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> keys to pan around</li>
+                        <li><strong>Mouse wheel</strong> to zoom in/out</li>
+                        <li><strong>Middle mouse button + drag</strong> to pan</li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <strong>Save Your Map to the Cloud</strong>
+                    <ul>
+                        <li>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></li>
+                        <li>Enter a map title (e.g., "Tavern Battle")</li>
+                        <li>Click <strong>Save</strong></li>
+                    </ul>
+                    <div class="warning">
+                        <strong>⚠ IMPORTANT:</strong> A warning dialog appears with your <strong>Editor ID</strong><br>
+                        <strong>Copy and save this Editor ID somewhere safe!</strong> (text file, notepad, etc.)<br>
+                        This is the <strong>ONLY</strong> way to access your map again!
+                    </div>
+                </li>
+                
+                <li>
+                    <strong>That's it!</strong> Your map is saved to the cloud and ready to share.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Key Bindings Section -->
+        <section id="key-bindings">
+            <h2>⌨️ Key Bindings Reference</h2>
+            
+            <h3>Camera Controls</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key/Action</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Pan camera (up/left/down/right)</td></tr>
+                    <tr><td><strong>Mouse Wheel</strong></td><td>Zoom in/out</td></tr>
+                    <tr><td><strong>Middle Mouse + Drag</strong></td><td>Pan camera</td></tr>
+                    <tr><td><strong>Touch Drag</strong> (mobile)</td><td>Pan camera</td></tr>
+                    <tr><td><strong>Pinch</strong> (mobile)</td><td>Zoom</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Editor vs Player Mode</h3>
+            <p>The editor has two modes that are <strong>automatically determined</strong> by which ID you use to load a map:</p>
+
+            <ul>
+                <li><strong>Editor Mode</strong>: Full editing capabilities
+                    <ul>
+                        <li>Activated when you load with <strong>Editor ID</strong> or create a new map</li>
+                        <li>Can place, move, scale, rotate, delete images and text labels</li>
+                        <li>Can save changes to the server</li>
+                        <li>Image browser (B key) and all editing controls available</li>
+                    </ul>
+                </li>
+                <li><strong>Player Mode</strong>: Read-only viewing (locked)
+                    <ul>
+                        <li>Activated when you load with <strong>Player ID</strong> (the shareable ID)</li>
+                        <li>Cannot edit anything - viewing only</li>
+                        <li>Camera controls work (WASD, zoom), grid toggle works (G key)</li>
+                        <li>Perfect for displaying maps to players during gameplay</li>
+                        <li>No way to switch to Editor mode - must reload with Editor ID</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="tip">
+                <strong>Note:</strong> There is no mode indicator or manual toggle - mode is silently determined by which ID you use!
+            </div>
+            
+            <h3>Map Management (Editor Mode)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></td><td>Save map to server (prompts for title)</td></tr>
+                    <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td><td>Load map from server (shows version list)</td></tr>
+                    <tr><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td><td>Display map IDs (Editor ID & Player ID)</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Image Browser (Editor Mode)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>B</kbd></td><td>Toggle image browser panel on/off</td></tr>
+                    <tr><td><kbd>U</kbd></td><td>Load default image library from internet</td></tr>
+                    <tr><td><kbd>L</kbd></td><td>Load custom image library from URL</td></tr>
+                    <tr><td><strong>Click thumbnail</strong></td><td>Select image for placement</td></tr>
+                    <tr><td><strong>Left Click on map</strong></td><td>Place selected image</td></tr>
+                    <tr><td><strong>Right Click / Esc</strong></td><td>Cancel image placement</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Image Manipulation (Editor Mode)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Left Click</strong></td><td>Select an image (pixel-perfect - ignores transparent pixels)</td></tr>
+                    <tr><td><strong>Left Click + Drag</strong></td><td>Move selected image</td></tr>
+                    <tr><td><kbd>+</kbd> or <kbd>=</kbd></td><td>Increase image scale</td></tr>
+                    <tr><td><kbd>-</kbd> or <kbd>_</kbd></td><td>Decrease image scale</td></tr>
+                    <tr><td><kbd>Q</kbd></td><td>Rotate image left (counterclockwise)</td></tr>
+                    <tr><td><kbd>E</kbd></td><td>Rotate image right (clockwise)</td></tr>
+                    <tr><td><kbd>Page Up</kbd></td><td>Move image layer up (in front)</td></tr>
+                    <tr><td><kbd>Page Down</kbd></td><td>Move image layer down (behind)</td></tr>
+                    <tr><td><kbd>C</kbd></td><td>Clone/duplicate selected image</td></tr>
+                    <tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>Delete selected image</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                <strong>Selection Behavior:</strong>
+                <ul>
+                    <li>Clicking on transparent pixels (alpha &lt; 10%) passes through to the image behind</li>
+                    <li>When multiple images overlap, automatically selects the topmost (highest layer) non-transparent image</li>
+                    <li>Makes it easy to select objects precisely without accidentally clicking transparent areas</li>
+                </ul>
+            </div>
+            
+            <h3>Grid Overlay (Both Modes)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>G</kbd></td><td>Toggle grid visibility on/off</td></tr>
+                    <tr><td><kbd>[</kbd> (Left Bracket)</td><td>Move grid layer down (behind objects)</td></tr>
+                    <tr><td><kbd>]</kbd> (Right Bracket)</td><td>Move grid layer up (in front of objects)</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Text Labels (Editor Mode)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>T</kbd></td><td>Place text label at mouse position</td></tr>
+                    <tr><td><kbd>F1</kbd></td><td>Dump scene diagnostics to console</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Workflow Section -->
+        <section id="workflow">
+            <h2>📋 Standard Workflow</h2>
+            
+            <h3>Creating and Saving Your First Map</h3>
+            <ol class="step-list">
+                <li><strong>Start Editor</strong> → You're in Editor Mode by default</li>
+                <li><strong>Load Images</strong> → Press <kbd>U</kbd> to load the default library</li>
+                <li><strong>Browse Images</strong> → Press <kbd>B</kbd> to open the browser</li>
+                <li><strong>Place Images</strong> → Click thumbnails, then click on map to place</li>
+                <li><strong>Arrange Scene</strong>:
+                    <ul>
+                        <li>Drag images to position them</li>
+                        <li>Use <kbd>+</kbd>/<kbd>-</kbd> to scale</li>
+                        <li>Use <kbd>Q</kbd>/<kbd>E</kbd> to rotate</li>
+                        <li>Use <kbd>Page Up</kbd>/<kbd>Page Down</kbd> to layer</li>
+                    </ul>
+                </li>
+                <li><strong>Add Grid</strong> (optional) → Press <kbd>G</kbd> to show player grid</li>
+                <li><strong>Save Map</strong>:
+                    <ul>
+                        <li>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></li>
+                        <li>Enter map title</li>
+                        <li>Click "Save"</li>
+                        <li><strong>⚠ SAVE YOUR EDITOR ID!</strong> (shown in warning dialog)</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>Loading an Existing Map</h3>
+            <ol class="step-list">
+                <li>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> to open the Load dialog</li>
+                <li>Enter your Editor ID (the one you saved earlier)</li>
+                <li>Click "Fetch Versions" to see all saved versions</li>
+                <li>Click any version to load it (latest is marked)</li>
+                <li>Map loads with all images, positions, and settings</li>
+            </ol>
+            
+            <h3>Sharing with Players</h3>
+            <ol class="step-list">
+                <li>Press <kbd>Ctrl</kbd> + <kbd>I</kbd> to display your map IDs</li>
+                <li>Copy the <strong>Player ID</strong> (the second one)</li>
+                <li>Share with your players (Discord, email, etc.)</li>
+                <li>Players load using the Player ID:
+                    <ul>
+                        <li>They press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></li>
+                        <li>Enter the Player ID</li>
+                        <li>Load the map</li>
+                        <li>They see the map in <strong>read-only Player Mode</strong> (cannot edit)</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- IDs Section -->
+        <section id="ids">
+            <h2>🔑 Understanding the Two IDs</h2>
+            
+            <p>Every map has <strong>two unique IDs</strong>:</p>
+            
+            <h3>🔒 Editor ID (DM Only - Keep Secret!)</h3>
+            <ul>
+                <li><strong>Purpose</strong>: Full control - edit, save new versions, delete</li>
+                <li><strong>Who needs it</strong>: Only you (the Dungeon Master)</li>
+                <li><strong>Security</strong>: Never share this! If lost, you cannot edit your map again</li>
+                <li><strong>Where to save it</strong>: Text file, password manager, notebook</li>
+            </ul>
+            
+            <h3>👥 Player ID (Share with Players)</h3>
+            <ul>
+                <li><strong>Purpose</strong>: View-only access to the latest version</li>
+                <li><strong>Who needs it</strong>: Your players</li>
+                <li><strong>Security</strong>: Safe to share - players cannot edit or save changes</li>
+                <li><strong>How to share</strong>: Discord, email, shared document</li>
+            </ul>
+            
+            <div class="warning">
+                <strong>⚠ Important:</strong> Both IDs are <strong>permanent</strong> and <strong>cannot be changed</strong>. 
+                If you lose your Editor ID, you lose edit access to your map forever. Save it somewhere safe!
+            </div>
+        </section>
+
+        <!-- File Formats Section -->
+        <section id="file-formats">
+            <h2>📄 File Formats</h2>
+            
+            <h3>Map File Format (JSON)</h3>
+            <p>Maps are saved as JSON with this structure:</p>
+            
+            <pre><code>{
+  "mapName": "Tavern Battle",
+  "mapAuthor": "DM Steve",
+  "placedImages": [
+    {
+      "imagePath": "http://example.com/tree.png",
+      "positionX": 5.2,
+      "positionY": 0.5,
+      "positionZ": 3.1,
+      "rotationY": 45.0,
+      "scaleX": 1.2,
+      "scaleY": 1.2,
+      "scaleZ": 1.2,
+      "layerOrder": 5,
+      "defaultLayer": 5
+    }
+  ],
+  "textLabels": [
+    {
+      "text": "Entrance",
+      "positionX": 10.0,
+      "positionY": 0.5,
+      "positionZ": 5.0,
+      "fontSize": 9,
+      "layerOrder": 100
+    }
+  ]
+}</code></pre>
+            
+            <h4>Key Fields:</h4>
+            <ul>
+                <li><code>mapName</code>: Display name of your map</li>
+                <li><code>mapAuthor</code>: Your name (optional)</li>
+                <li><code>placedImages[]</code>: Array of all images on the map
+                    <ul>
+                        <li><code>imagePath</code>: URL where the image is hosted</li>
+                        <li><code>position</code>: X, Y, Z coordinates (Y is vertical, should be 0.5 for ground)</li>
+                        <li><code>rotationY</code>: Rotation in degrees (0-360)</li>
+                        <li><code>scale</code>: Size multiplier (1.0 = original size)</li>
+                        <li><code>layerOrder</code>: Render order (higher = in front)</li>
+                    </ul>
+                </li>
+                <li><code>textLabels[]</code>: Array of text labels on the map</li>
+            </ul>
+            
+            <h3>Image Library Format (JSON)</h3>
+            <p>Custom image libraries use this structure:</p>
+            
+            <pre><code>{
+  "title": "Fantasy Forest Assets",
+  "author": "Artist Name",
+  "description": "Trees, rocks, and forest creatures",
+  "images": [
+    {
+      "name": "Oak Tree",
+      "url": "http://example.com/oak-tree.png",
+      "defaultLayer": 5,
+      "defaultScale": 1.0
+    },
+    {
+      "name": "Boulder",
+      "url": "http://example.com/boulder.png",
+      "defaultLayer": 3,
+      "defaultScale": 0.8
+    }
+  ]
+}</code></pre>
+            
+            <h4>Key Fields:</h4>
+            <ul>
+                <li><code>title</code>: Library name (shown in browser)</li>
+                <li><code>author</code>: Creator name (optional)</li>
+                <li><code>description</code>: Library description (optional)</li>
+                <li><code>images[]</code>: Array of available images
+                    <ul>
+                        <li><code>name</code>: Display name in browser</li>
+                        <li><code>url</code>: Direct link to PNG image (must support CORS)</li>
+                        <li><code>defaultLayer</code>: Initial layer when placed (higher = in front)</li>
+                        <li><code>defaultScale</code>: Initial size multiplier (1.0 = full size)</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h4>Image Requirements:</h4>
+            <ul>
+                <li>Format: PNG with transparency</li>
+                <li>Hosting: Must allow CORS (cross-origin requests)</li>
+                <li>Recommended services: Imgur, GitHub, Google Drive (with public link)</li>
+            </ul>
+        </section>
+
+        <!-- Tips and Tricks Section -->
+        <section id="tips">
+            <h2>💡 Tips and Tricks</h2>
+            
+            <h3>Workflow Tips</h3>
+            <div class="tip-box">
+                <strong>💾 Save Often:</strong> Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> regularly. 
+                Each save creates a new version, so you can go back if needed.
+            </div>
+            
+            <div class="tip-box">
+                <strong>📚 Use Layers Strategically:</strong>
+                <ul>
+                    <li>Background (floor tiles): Layer 0-5</li>
+                    <li>Props (furniture, trees): Layer 5-10</li>
+                    <li>Characters/monsters: Layer 10-20</li>
+                    <li>Grid overlay: Layer 0 (or use <kbd>[</kbd> and <kbd>]</kbd> to adjust)</li>
+                </ul>
+            </div>
+            
+            <div class="tip-box">
+                <strong>🌳 Clone for Efficiency:</strong> Need multiple trees? Place one, scale/rotate it, 
+                then press <kbd>C</kbd> to clone it. Clones get random rotation/scale variation.
+            </div>
+            
+            <div class="tip-box">
+                <strong>🎯 Test Player View:</strong> Load your map using the <strong>Player ID</strong>
+                to see exactly what your players will see (read-only mode with limited controls).
+            </div>
+            
+            <h3>Image Placement Tips</h3>
+            <ul>
+                <li><strong>Variation is Automatic</strong>: Each placed image gets random rotation (0-360°) and scale (±10%) for natural variety</li>
+                <li><strong>Pixel-Perfect Selection</strong>: The editor automatically ignores transparent pixels when clicking. This means:
+                    <ul>
+                        <li>Clicking on the transparent part of a tree won't select it - the image behind will be selected instead</li>
+                        <li>When multiple images overlap, the topmost (highest layer) image with non-transparent pixels is selected</li>
+                        <li>Makes it easy to select objects precisely without fighting with transparent areas</li>
+                    </ul>
+                </li>
+                <li><strong>Layering Conflicts?</strong> Use <kbd>Page Up</kbd>/<kbd>Page Down</kbd> to adjust which objects appear in front. Higher layer = in front</li>
+                <li><strong>Precise Placement</strong>: Zoom in (mouse wheel) for pixel-perfect positioning. Drag images while zoomed</li>
+                <li><strong>Browser Thumbnails</strong>: Small thumbnails = large images (like backgrounds). Large thumbnails = small props</li>
+            </ul>
+            
+            <h3>Save/Load Best Practices</h3>
+            <ul>
+                <li><strong>First Save</strong>: When you save for the first time, immediately copy the Editor ID to a safe place (text file, password manager)</li>
+                <li><strong>Retrieve IDs Later</strong>: If you forget your IDs while editing, press <kbd>Ctrl</kbd> + <kbd>I</kbd> anytime to see them</li>
+                <li><strong>Version History</strong>: Each save creates a new version. Load dialog shows all versions with timestamps. Latest is marked</li>
+                <li><strong>Load Old Versions</strong>: Select any version in the Load dialog to restore an earlier state</li>
+            </ul>
+        </section>
+
+        <!-- Troubleshooting Section -->
+        <section id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <h3>"Map file not found" when loading</h3>
+            <ul>
+                <li><strong>Cause</strong>: Wrong Editor ID or map doesn't exist</li>
+                <li><strong>Solution</strong>: Check your saved Editor ID, make sure you're using the correct one</li>
+            </ul>
+            
+            <h3>Images not appearing after load</h3>
+            <ul>
+                <li><strong>Cause</strong>: Image URLs changed or are down</li>
+                <li><strong>Solution</strong>: Use reliable hosting (Imgur, GitHub). Check image URLs in browser</li>
+            </ul>
+            
+            <h3>Grid not visible</h3>
+            <ul>
+                <li><strong>Cause</strong>: Grid layer is behind everything</li>
+                <li><strong>Solution</strong>: Press <kbd>]</kbd> (right bracket) to move grid layer up</li>
+            </ul>
+            
+            <h3>Controls not working / Cannot edit map</h3>
+            <ul>
+                <li><strong>Cause</strong>: Loaded map with Player ID (read-only mode)</li>
+                <li><strong>Solution</strong>: Load the map using the <strong>Editor ID</strong> instead. Player Mode is locked when using Player ID (orange "READ-ONLY" indicator)</li>
+                <li><strong>Note</strong>: If you don't have the Editor ID, you cannot edit the map</li>
+            </ul>
+            
+            <h3>Save dialog not appearing (WebGL/Firefox)</h3>
+            <ul>
+                <li><strong>Cause</strong>: Browser focus issues or key conflicts</li>
+                <li><strong>Solution</strong>: Try clicking on the game canvas first, then press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></li>
+                <li><strong>Note</strong>: Firefox Ctrl+Shift+S conflict resolved by changing to Ctrl+Alt+S</li>
+            </ul>
+        </section>
+
+        <!-- Technologies Section -->
+        <section id="technologies">
+            <h2>🛠️ Technologies Used</h2>
+            
+            <ul>
+                <li><strong>Game Engine:</strong> Unity 6 (Universal Render Pipeline)</li>
+                <li><strong>Server:</strong> PHP + MySQL</li>
+                <li><strong>Target Platform:</strong> WebGL (browser-based)</li>
+                <li><strong>Designed for:</strong> D&D tabletop gaming with built-in HDTVs</li>
+            </ul>
+            
+            <p style="margin-top: 20px;">
+                <strong>Questions?</strong> Check <code>SERVER_DESIGN.md</code> for server architecture details.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>D&D Map Editor</strong> - Version 1.0</p>
+        <p>Last Updated: 2025-11-17</p>
+        <p style="margin-top: 20px;">Built with ❤️ for D&D Dungeon Masters everywhere</p>
+    </footer>
+</body>
+</html>

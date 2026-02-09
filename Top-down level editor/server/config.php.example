@@ -1,0 +1,35 @@
+<?php
+/**
+ * Configuration file for D&D Map Server
+ * Copy this to config.php and update with your values
+ */
+
+// Database configuration
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'dnd_maps');
+define('DB_USER', 'your_db_user');
+define('DB_PASS', 'your_db_password');
+
+// Server configuration
+define('BASE_URL', 'http://localhost:8000');
+
+// CORS settings (allow requests from Unity WebGL)
+define('CORS_ORIGIN', '*');  // Change to specific domain in production
+
+// Error reporting (disable in production)
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
+error_reporting(0);
+
+// Set JSON response headers
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: ' . CORS_ORIGIN);
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+// Handle preflight OPTIONS requests
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit();
+}
+?>

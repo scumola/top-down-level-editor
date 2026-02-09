@@ -1,0 +1,54 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Plastic SCM
+.plastic/
+
+# Credentials - NEVER commit
+**/server/config.php
+
+# Unity sub-project generated
+Top-down level editor/Library/
+Top-down level editor/Temp/
+Top-down level editor/Logs/
+Top-down level editor/UserSettings/
+Top-down level editor/.plastic/
+
+# WebGL build output (large compiled files)
+**/editor/Build/*.data
+**/editor/Build/*.wasm
+**/editor/Build/*.js
+**/editor/Build/*.br
+
+# Other
+doit.sh
+CLAUDE.md
